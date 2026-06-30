@@ -1,0 +1,15 @@
+[package]
+name = "dd-topk-spike"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+differential-dataflow = { git = "https://github.com/TimelyDataflow/differential-dataflow", branch = "master-next", default-features = false }
+timely = { version = "0.30", default-features = false, features = ["getopts"] }
+
+[patch."https://github.com/TimelyDataflow/differential-dataflow"]
+differential-dataflow = { path = "dd-patched/differential-dataflow" }
+
+[[bench]]
+name = "scaling"
+harness = false
